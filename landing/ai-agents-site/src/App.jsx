@@ -466,6 +466,7 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
     const errs = {}
     if (val('name').length < 2) errs.name = 'נא למלא שם מלא'
     if (!/^0\d{8,9}$/.test(mobile)) errs.mobile = 'נא למלא מספר נייד תקין'
+    if (!full && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) errs.email = 'נא למלא כתובת אימייל תקינה'
     if (!el.namedItem('consent_terms').checked) errs.terms = 'יש לאשר את מדיניות הפרטיות והתקנון'
     setErrors(errs)
     if (Object.keys(errs).length) return
@@ -513,6 +514,7 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
       <p className="hidden" aria-hidden="true"><label>לא למלא: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
       <Field label="שם מלא" id={`${place}-name`} name="name" type="text" autoComplete="name" error={errors.name} />
       <Field label="נייד" id={`${place}-mobile`} name="mobile" type="tel" inputMode="tel" autoComplete="tel" placeholder="050-0000000" dir="ltr" style={{ textAlign: 'right' }} error={errors.mobile} />
+      {!full && <Field label="אימייל" id={`${place}-email`} name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" style={{ textAlign: 'right' }} error={errors.email} />}
       {full && <Field label="אימייל (לא חובה)" id={`${place}-email`} name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" style={{ textAlign: 'right' }} />}
       {full && (
         <fieldset>
