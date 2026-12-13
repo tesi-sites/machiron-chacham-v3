@@ -9,6 +9,9 @@ import {
   PROJECTS, PHASES, ROLES, CERTS, FORM_TRACKS, FAQS,
 } from './data.js'
 
+/* Sheleg CRM lead webhook (browser no-cors GET); fname, mobile, email, msg are appended per lead */
+const SHELEG_URL = 'https://www.shelegcrm.com/sheleg_leeds/Get_data.aspx?src_id=1504&slg_cust_id=1573&vend_cust_id=1555&university=1'
+
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const CTA = 'לייעוץ לימודים' // one label for the one conversion intent on this page
 const TOOL = (name) => `${import.meta.env.BASE_URL}tools/${name}.svg`
@@ -458,7 +461,8 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
     e.preventDefault()
     const el = e.currentTarget.elements
     const val = (n) => (el.namedItem(n)?.value || '').trim()
-    const mobile = val('mobile').replace(/\D/g, '')
+    let mobile = val('mobile').replace(/\D/g, '')
+    if (/^972\d{9}$/.test(mobile)) mobile = '0' + mobile.slice(3)
     const errs = {}
     if (val('name').length < 2) errs.name = 'נא למלא שם מלא'
     if (!/^0\d{8,9}$/.test(mobile)) errs.mobile = 'נא למלא מספר נייד תקין'
@@ -472,16 +476,24 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
       onSent?.()
     }
     if (!isLive()) return setTimeout(done, 900) // preview: nothing is sent
-    const body = new URLSearchParams({
-      'form-name': 'lead-ai-agents', subject: 'ליד חדש: קורס AI Agents', 'bot-field': val('bot-field'),
-      name: val('name'), mobile, email: val('email'), track: trackName,
-      consent_marketing: el.namedItem('consent_marketing').checked ? 'yes' : '', consent_terms: 'yes',
-      page_url: window.location.href.split('#')[0], form_place: place, ...extra, ...utm.current,
-    })
+    if (val('bot-field')) return setTimeout(done, 900) // honeypot: look successful, send nothing
+    const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim()
+    const trackLabel = trackName && !trackName.startsWith('לא יודעים') ? trackName : 'לא יודעים'
+    const u = utm.current || {}
+    const msg = [
+      'AI Agent & Automation Specialist',
+      `מסלול מימון: ${trackLabel}`,
+      extra.role && `תפקיד: ${clean(extra.role)}`,
+      extra.goal && `מטרה: ${clean(extra.goal)}`,
+      `מקום בטופס: ${place}`,
+      `עמוד: ${window.location.href.split('#')[0]}`,
+      ...UTM_KEYS.filter((k) => u[k]).map((k) => `${k}=${clean(u[k])}`),
+      el.namedItem('consent_marketing').checked && 'מאשר/ת עדכונים',
+    ].filter(Boolean).join(' | ').slice(0, 600)
+    const q = new URLSearchParams({ fname: val('name'), mobile, email: val('email'), msg })
     try {
-      const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
-      if (!r.ok) throw new Error(String(r.status))
-      done()
+      await fetch(`${SHELEG_URL}&${q.toString()}`, { method: 'GET', mode: 'no-cors', cache: 'no-store', keepalive: true })
+      done() // no-cors response is opaque: a resolved fetch counts as sent
     } catch {
       setStatus('idle')
       setErrors({ form: 'השליחה לא הצליחה. נסו שוב בעוד רגע' })
