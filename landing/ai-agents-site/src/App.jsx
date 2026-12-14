@@ -539,22 +539,32 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
 }
 
 /* ---------------------------------------------------------------- Navigation */
-/* The three public bodies, shown beside the school's own logo. Each is a plain sharp image; a gleam crosses it now and then, masked to the logo's own shape. */
+/* Public bodies beside the school's own logo. Each is a plain sharp image; a gleam crosses it now and then, masked to the logo's own shape.
+   The ministry lockup is wider than the space left of the nav, so it sits on the line under the other three, still in this group. */
 const PARTNERS = [ // right to left
   { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", w: 434, h: 160, size: 'h-8 lg:h-9 min-[1440px]:h-10' },
   { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', w: 590, h: 140, size: 'h-6 lg:h-[1.6rem] min-[1440px]:h-7' },
   { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', w: 221, h: 149, size: 'h-8 lg:h-9 min-[1440px]:h-10' },
 ]
+const MOL = { src: '/logos/partner-mol.png', alt: 'משרד העבודה – מינהל תעסוקת אוכלוסיות', w: 1485, h: 285, size: 'h-8 lg:h-9 min-[1440px]:h-10' }
+function PartnerLogo({ l, i }) {
+  return (
+    <li className="gleam relative shrink-0" style={{ '--m': `url(${l.src})`, '--d': `${i * 0.5}s` }}>
+      <img src={l.src} alt={l.alt} width={l.w} height={l.h} decoding="async" className={`block w-auto max-w-none ${l.size}`} />
+      <span aria-hidden="true" />
+    </li>
+  )
+}
 function Partners({ className = '' }) {
   return (
-    <ul className={`items-center gap-x-3 ${className}`}>
-      {PARTNERS.map((l, i) => (
-        <li key={l.src} className="gleam relative shrink-0" style={{ '--m': `url(${l.src})`, '--d': `${i * 0.5}s` }}>
-          <img src={l.src} alt={l.alt} width={l.w} height={l.h} decoding="async" className={`block w-auto max-w-none ${l.size}`} />
-          <span aria-hidden="true" />
-        </li>
-      ))}
-    </ul>
+    <div className={`flex-col items-start gap-1 ${className}`}>
+      <ul className="flex items-center gap-x-3">
+        {PARTNERS.map((l, i) => <PartnerLogo key={l.src} l={l} i={i} />)}
+      </ul>
+      <ul className="flex items-center">
+        <PartnerLogo l={MOL} i={PARTNERS.length} />
+      </ul>
+    </div>
   )
 }
 function Nav() {
@@ -565,7 +575,7 @@ function Nav() {
     <>
       <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 border-line bg-bg text-ink`}>
         {/* Wider than the page, so the links can sit in the true centre between the logos and the buttons */}
-        <div className="mx-auto flex h-14 w-full max-w-[1720px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 sm:px-8 md:h-16 min-[1360px]:grid min-[1360px]:grid-cols-[1fr_auto_1fr]">
+        <div className="mx-auto flex min-h-14 w-full max-w-[1720px] items-center justify-between gap-2 px-4 py-1.5 sm:gap-4 sm:px-5 sm:px-8 md:min-h-16 md:py-2 min-[1360px]:grid min-[1360px]:grid-cols-[1fr_auto_1fr]">
           <div className="flex items-center gap-3">
             <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-[22px] w-auto max-w-none sm:h-7 `} /></a>
             <Partners className="hidden border-s border-ink/15 ps-3 md:flex" />
@@ -580,10 +590,10 @@ function Nav() {
             </button>
           </div>
         </div>
-        {/* On a phone the three logos take their own row, right under the school's logo */}
-        <div className="flex h-10 items-start px-5 md:hidden"><Partners className="flex" /></div>
+        {/* On a phone the partner logos take their own rows, right under the school's logo */}
+        <div className="px-5 pb-2 md:hidden"><Partners className="flex" /></div>
       </header>
-      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-28 transition-opacity duration-300 md:pt-20 min-[1360px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-36 transition-opacity duration-300 md:pt-32 min-[1360px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         <nav className="flex flex-col" aria-label="ניווט נייד">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-xl font-semibold">{l.label}</a>
@@ -653,7 +663,7 @@ function Hero({ heroRef }) {
     </p>
   )
   return (
-    <section id="home" ref={heroRef} className={`relative overflow-hidden bg-bg pt-24 md:pt-16 lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] lg:pt-0 ${!live && !reduceMotion ? 'halt' : ''}`}>
+    <section id="home" ref={heroRef} className={`relative overflow-hidden bg-bg pt-[8.5rem] md:pt-28 lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] lg:pt-0 ${!live && !reduceMotion ? 'halt' : ''}`}>
       <p className="sr-only">סרטון: אדם בונה מערכת סוכני AI במחשב ומפעיל חמישה סוכנים, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => `${AGENT_NAMES[a.hue]} ${a.he}`).join(', ')}. בסוף הכול רץ לבד והוא מתפנה לעיקר</p>
 
       {/* The film, fading into the warm page on the side and bottom where the text sits */}
@@ -680,7 +690,7 @@ function Hero({ heroRef }) {
         </div>
       </div>
 
-      <div className="page relative flex flex-col lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-0 lg:pb-7 lg:pt-28">
+      <div className="page relative flex flex-col lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-0 lg:pb-7 lg:pt-36">
         {/* The pitch */}
         <div className="-mt-32 sm:-mt-20 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
           <div className="max-w-2xl">

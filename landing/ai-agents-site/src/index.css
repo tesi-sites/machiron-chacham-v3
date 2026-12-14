@@ -25,7 +25,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 5rem; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 7.5rem; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
   a, button { touch-action: manipulation; }
   button, .btn { -webkit-user-select: none; user-select: none; }
   body { @apply bg-bg font-body text-ink; font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden; }
@@ -201,5 +201,5 @@
 .gleam > span::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.95) 50%, transparent); transform: translateX(-130%); animation: gleam 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes gleam { 0%, 60% { transform: translateX(-130%); } 100% { transform: translateX(340%); } }
 @media (prefers-reduced-motion: reduce) { .gleam > span::after { animation: none; } }
-@media (max-width: 767px) { html { scroll-padding-top: 7rem; } }
+@media (max-width: 767px) { html { scroll-padding-top: 9rem; } }
 @media (prefers-reduced-motion: reduce) { .led::before { animation: none; } }
