@@ -10,7 +10,7 @@ import {
 } from './data.js'
 
 /* Sheleg CRM lead webhook (browser no-cors GET); fname, mobile, email, msg are appended per lead */
-const SHELEG_URL = 'https://www.shelegcrm.com/sheleg_leeds/Get_data.aspx?src_id=1504&slg_cust_id=1573&vend_cust_id=1555&university=1'
+const SHELEG_URL = 'https://www.shelegcrm.com/sheleg_leeds/Get_data.aspx?src_id=1504&slg_cust_id=1573&vend_cust_id=1555&university=1&course_id=10'
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const CTA = 'לייעוץ לימודים' // one label for the one conversion intent on this page
