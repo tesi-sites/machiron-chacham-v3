@@ -542,11 +542,11 @@ function LeadForm({ place, full = false, onSent, initialTrack = '', extra = {} }
 /* Public bodies beside the school's own logo. Each is a plain sharp image; a gleam crosses it now and then, masked to the logo's own shape.
    The ministry lockup is wider than the space left of the nav, so it sits on the line under the other three, still in this group. */
 const PARTNERS = [ // right to left
-  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", w: 434, h: 160, size: 'h-8 lg:h-9 min-[1440px]:h-10' },
-  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', w: 590, h: 140, size: 'h-6 lg:h-[1.6rem] min-[1440px]:h-7' },
-  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', w: 221, h: 149, size: 'h-8 lg:h-9 min-[1440px]:h-10' },
+  { src: '/logos/partner-tnufa.png', alt: "מנהלת 'תנופה לצפון'", w: 434, h: 160, size: 'h-[min(6.3vw,1.55rem)] md:h-8 lg:h-9 min-[1440px]:h-10' },
+  { src: '/logos/partner-revaha.png', alt: 'משרד הרווחה והביטחון החברתי', w: 590, h: 140, size: 'h-[min(4.5vw,1.1rem)] md:h-6 lg:h-[1.6rem] min-[1440px]:h-7' },
+  { src: '/logos/partner-hizdamnut.png', alt: 'מרכז הזדמנות, מתקדמים לעבודה', w: 221, h: 149, size: 'h-[min(6.3vw,1.55rem)] md:h-8 lg:h-9 min-[1440px]:h-10' },
 ]
-const MOL = { src: '/logos/partner-mol.png', alt: 'משרד העבודה – מינהל תעסוקת אוכלוסיות', w: 1485, h: 285, size: 'h-8 lg:h-9 min-[1440px]:h-10' }
+const MOL = { src: '/logos/partner-mol.png', alt: 'משרד העבודה – מינהל תעסוקת אוכלוסיות', w: 1485, h: 285, size: 'h-[min(6.3vw,1.55rem)] md:h-8 lg:h-9 min-[1440px]:h-10' }
 function PartnerLogo({ l, i }) {
   return (
     <li className="gleam relative shrink-0" style={{ '--m': `url(${l.src})`, '--d': `${i * 0.5}s` }}>
@@ -555,13 +555,14 @@ function PartnerLogo({ l, i }) {
     </li>
   )
 }
-function Partners({ className = '' }) {
+function Partners({ className = '', one = false }) {
   return (
-    <div className={`flex-col items-start gap-1 ${className}`}>
-      <ul className="flex items-center gap-x-3">
+    <div className={`flex-col items-start gap-0.5 md:gap-1 ${className}`}>
+      <ul className="flex items-center gap-x-2 md:gap-x-3">
         {PARTNERS.map((l, i) => <PartnerLogo key={l.src} l={l} i={i} />)}
+        {one && <PartnerLogo l={MOL} i={PARTNERS.length} />}
       </ul>
-      <ul className="flex items-center">
+      <ul className={`items-center ${one ? 'hidden' : 'flex'}`}>
         <PartnerLogo l={MOL} i={PARTNERS.length} />
       </ul>
     </div>
@@ -575,7 +576,7 @@ function Nav() {
     <>
       <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 border-line bg-bg text-ink`}>
         {/* Wider than the page, so the links can sit in the true centre between the logos and the buttons */}
-        <div className="mx-auto flex min-h-14 w-full max-w-[1720px] items-center justify-between gap-2 px-4 py-1.5 sm:gap-4 sm:px-5 sm:px-8 md:min-h-16 md:py-2 min-[1360px]:grid min-[1360px]:grid-cols-[1fr_auto_1fr]">
+        <div className="mx-auto flex min-h-[3.25rem] w-full max-w-[1720px] items-center justify-between gap-2 px-4 py-1 sm:gap-4 sm:px-5 sm:px-8 md:min-h-16 md:py-2 min-[1360px]:grid min-[1360px]:grid-cols-[1fr_auto_1fr]">
           <div className="flex items-center gap-3">
             <a href="#home" className="shrink-0"><img src={LOGO('yechida-t')} alt="היחידה ללימודי חוץ" className={`h-[22px] w-auto max-w-none sm:h-7 `} /></a>
             <Partners className="hidden border-s border-ink/15 ps-3 md:flex" />
@@ -591,9 +592,9 @@ function Nav() {
           </div>
         </div>
         {/* On a phone the partner logos take their own rows, right under the school's logo */}
-        <div className="px-5 pb-2 md:hidden"><Partners className="flex" /></div>
+        <div className="px-5 pb-2 md:hidden"><Partners className="flex" one /></div>
       </header>
-      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-36 transition-opacity duration-300 md:pt-32 min-[1360px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
+      <div className={`fixed inset-0 z-30 bg-bg px-5 pt-32 transition-opacity duration-300 md:pt-32 min-[1360px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         <nav className="flex flex-col" aria-label="ניווט נייד">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line py-4 font-display text-xl font-semibold">{l.label}</a>
@@ -663,7 +664,7 @@ function Hero({ heroRef }) {
     </p>
   )
   return (
-    <section id="home" ref={heroRef} className={`relative overflow-hidden bg-bg pt-[8.5rem] md:pt-28 lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] lg:pt-0 ${!live && !reduceMotion ? 'halt' : ''}`}>
+    <section id="home" ref={heroRef} className={`relative overflow-hidden bg-bg pt-[5.4rem] md:pt-28 lg:h-[100svh] lg:max-h-[1000px] lg:min-h-[740px] lg:pt-0 ${!live && !reduceMotion ? 'halt' : ''}`}>
       <p className="sr-only">סרטון: אדם בונה מערכת סוכני AI במחשב ומפעיל חמישה סוכנים, וכל אחד עושה עבודה אחרת: {AGENTS.map((a) => `${AGENT_NAMES[a.hue]} ${a.he}`).join(', ')}. בסוף הכול רץ לבד והוא מתפנה לעיקר</p>
 
       {/* The film, fading into the warm page on the side and bottom where the text sits */}
@@ -680,7 +681,7 @@ function Hero({ heroRef }) {
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-bg via-bg/80 to-transparent" aria-hidden="true" />
         <div className="absolute inset-y-0 right-0 hidden w-[60%] bg-gradient-to-l from-bg via-bg/90 to-transparent lg:block" aria-hidden="true" />
         {blocked && (
-          <button type="button" onClick={() => vid.current?.play().catch(() => {})} className="absolute left-4 top-[43%] z-20 flex min-h-11 items-center gap-2 rounded-full bg-ink/85 py-2 pl-4 pr-3 text-sm font-medium text-white sm:left-8 lg:left-10 lg:top-24">
+          <button type="button" onClick={() => vid.current?.play().catch(() => {})} className="absolute left-8 top-[4.25rem] z-20 hidden min-h-11 items-center gap-2 rounded-full bg-ink/85 py-2 pl-4 pr-3 text-sm font-medium text-white sm:flex lg:left-10 lg:top-24">
             <Play size={13} weight="fill" aria-hidden="true" />הפעילו את הסרט
           </button>
         )}
@@ -694,7 +695,17 @@ function Hero({ heroRef }) {
         {/* The pitch */}
         <div className="-mt-32 sm:-mt-20 lg:mt-0 lg:flex lg:flex-1 lg:items-center">
           <div className="max-w-2xl">
-            <h1 className="text-[2.35rem] leading-[1.08] text-ink min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"><span className="block">תגרמו ל־AI לעבוד בשבילכם</span><span className="block text-[rgb(3_105_161)]">לא במקומכם</span></h1>
+            <div className="relative">
+              <h1 className="text-[2.35rem] leading-[1.08] text-ink min-[400px]:text-[2.6rem] sm:text-6xl lg:text-[4.2rem]"><span className="block">תגרמו ל־AI לעבוד בשבילכם</span><span className="block text-[rgb(3_105_161)]">לא במקומכם</span></h1>
+            </div>
+            {/* Phone: own row in normal flow under the h1, so it can never overlap letters, mascots or the caption bar */}
+            {blocked && (
+              <div className="mt-3 flex justify-end sm:hidden">
+                <button type="button" onClick={() => vid.current?.play().catch(() => {})} className="flex min-h-11 items-center gap-1.5 rounded-full bg-ink/85 py-2 pl-3.5 pr-3 text-[0.85rem] font-medium text-white">
+                  <Play size={12} weight="fill" aria-hidden="true" />הפעילו את הסרט
+                </button>
+              </div>
+            )}
             <p className="mt-3 max-w-md text-muted sm:mt-5 sm:text-xl">קורס סוכני AI ואוטומציה. לומדים לבנות סוכנים שעונים ללקוחות, מסננים לידים ומפיקים דוחות, גם בלי רקע בתכנות. <span className="font-semibold text-ink">תעודת הסמכה ממשלתית</span></p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-line bg-card px-3.5 py-2 font-display font-semibold sm:mt-5 sm:px-4 sm:text-lg"><CheckCircle size={22} weight="fill" className="shrink-0 text-ok" aria-hidden="true" />לזכאים, כולל מילואימניקים: עד 90% מימון בתוכנית השוברים</p>
             <div className="mt-5 flex items-center gap-3 sm:mt-7">
